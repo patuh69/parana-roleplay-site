@@ -135,6 +135,17 @@
       </div>
       <div class="catalog-status"><div><span class="kicker" id="categoryKicker">CATEGORIA</span><h3 id="categoryTitle">VIPs</h3></div><span id="resultCount"></span></div>
       <div class="plan-grid" id="planGrid"></div>
+      <section class="vip-extra-section" id="vipExtrasSection" aria-labelledby="vipExtrasTitle">
+        <div class="vip-subcategory-heading">
+          <div><span class="kicker">SUBCATEGORIA</span><h3 id="vipExtrasTitle">VIPs Extras</h3><p>Pacotes especiais com benefícios para grupos e experiências específicas.</p></div>
+          <span id="vipExtrasCount">0 produtos</span>
+        </div>
+        <div class="plan-grid" id="vipExtrasGrid"></div>
+        <div class="vip-extras-empty" id="vipExtrasEmpty">
+          <span>+</span>
+          <div><strong>VIPs Extras em preparação</strong><p>Os novos pacotes especiais aparecerão aqui.</p></div>
+        </div>
+      </section>
       <div class="category-empty" id="categoryEmpty">
         <span id="emptyIcon">◇</span>
         <h3 id="emptyTitle">Novidades em breve</h3>
@@ -199,19 +210,19 @@
     <ul id="detailsFeatures"></ul>
     <p class="details-callout" id="detailsCallout"></p>
     <p class="details-ticket" id="detailsTicket"></p>
-    <button class="primary-button add-plan" id="detailsAdd">Escolher este VIP <span>→</span></button>
+    <button class="primary-button add-plan" id="detailsAdd">Adicionar ao carrinho <span>→</span></button>
   </section>
 
   <div class="admin-overlay" id="adminOverlay"></div>
   <section class="admin-panel" id="adminPanel" aria-modal="true" role="dialog" aria-labelledby="adminTitle">
     <div class="admin-head">
-      <div><span class="kicker">DEMONSTRAÇÃO LOCAL</span><h2 id="adminTitle">Controle de estoque</h2></div>
+      <div><span class="kicker">PAINEL ADMINISTRATIVO</span><h2 id="adminTitle">Gerenciar loja</h2></div>
       <button id="closeAdmin" aria-label="Fechar painel">×</button>
     </div>
     <form class="admin-login" id="adminLoginForm">
       <div class="login-lock">⌾</div>
       <h3>Acesso administrativo</h3>
-      <p>Entre para gerenciar estoque, cupons, promoções e vendas.</p>
+      <p>Entre para gerenciar produtos, estoque, cupons, promoções e vendas.</p>
       <input id="adminPassword" type="password" placeholder="Senha administrativa" autocomplete="current-password">
       <button class="primary-button" type="submit">Entrar no painel</button>
       <small>Senha da demonstração: <code>parana123</code></small>
@@ -227,6 +238,7 @@
     <div class="easy-admin">
       <div class="easy-tabs">
         <button class="easy-tab active" data-easy-tab="stock">Estoque</button>
+        <button class="easy-tab" data-easy-tab="product">Produtos</button>
         <button class="easy-tab" data-easy-tab="coupon">Cupons</button>
         <button class="easy-tab" data-easy-tab="promo">Promoções</button>
       </div>
@@ -236,6 +248,17 @@
         <label id="easyStockQuantityLabel"><span>Quantidade</span><input id="easyStockQuantity" type="number" min="0" value="5"></label>
         <button class="primary-button" type="submit">Atualizar estoque</button>
         <button class="danger-button" id="removeAllStock" type="button">Remover todo o estoque</button>
+      </form>
+      <form class="easy-form product-form" id="easyProductForm" data-easy-panel="product">
+        <label><span>Nome do produto</span><input id="newProductName" placeholder="Ex.: VIP Diamante" required></label>
+        <label><span>Categoria</span><select id="newProductCategory"><option value="vips">VIPs normais</option><option value="vip-extras">VIPs Extras</option><option value="mansoes">Mansões</option><option value="extras">Extras</option><option value="carros">Carros</option></select></label>
+        <label><span>Preço (R$)</span><input id="newProductPrice" type="number" min="0" step="0.01" placeholder="100,00" required></label>
+        <label><span>Estoque inicial</span><input id="newProductStock" type="number" min="0" value="1" required></label>
+        <label class="product-wide"><span>Descrição curta</span><input id="newProductSubtitle" placeholder="Resumo que aparece abaixo do nome" required></label>
+        <label class="product-wide"><span>Benefícios (um por linha)</span><textarea id="newProductFeatures" rows="5" placeholder="Benefício 1&#10;Benefício 2&#10;Benefício 3" required></textarea></label>
+        <label class="product-wide"><span>Arte do produto (opcional)</span><input id="newProductImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button class="primary-button" type="submit">Adicionar produto</button>
+        <p class="product-form-message" id="newProductMessage"></p>
       </form>
       <form class="easy-form" id="easyCouponForm" data-easy-panel="coupon">
         <label><span>Código</span><input id="easyCouponCode" placeholder="PARANA10" required></label>

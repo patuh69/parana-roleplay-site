@@ -6,6 +6,17 @@ const plans = [
   { id: 'esmeralda', name: 'Esmeralda', subtitle: 'O nível máximo do Paraná RP', price: 400, color: '#16a66a', features: ['Salário inicial de R$ 5.000.000', 'R34 Anime + R35 Sakura + Jetta GLI', 'Moto R1 200 ou S1000', '1 Jeep de Patrão', 'Mochila exclusiva', 'R$ 8.000 a cada 30 minutos', 'Baú de 5.000 slots', 'Blip de garagem exclusivo', 'Tag exclusiva VIP Patrão', 'Atendimento VIP imediato'], callout: 'O pacote mais exclusivo da cidade, com benefícios únicos e tratamento prioritário!', ticket: 'Abra um ticket na loja e garanta já o seu VIP Patrão (Esmeralda).' }
 ];
 
+// Produtos cadastrados aqui aparecem abaixo dos VIPs principais.
+const vipExtras = [
+  { id: 'vip-extra', name: 'Extra', subtitle: 'Benefícios especiais para sua experiência', price: null, comingSoon: true, color: '#9b48ff', image: 'images/vip-extra.png', features: ['Benefícios em definição', 'Conteúdo exclusivo', 'Mais informações em breve'], callout: 'Os benefícios oficiais deste VIP serão anunciados em breve.', ticket: 'Preço e condições em definição.' },
+  { id: 'vip-lenda', name: 'Lenda', subtitle: 'Uma categoria criada para quem se destaca', price: null, comingSoon: true, color: '#d7a84c', image: 'images/vip-lenda.png', features: ['Benefícios em definição', 'Experiência premium', 'Mais informações em breve'], callout: 'Os benefícios oficiais deste VIP serão anunciados em breve.', ticket: 'Preço e condições em definição.' },
+  { id: 'vip-misterioso-fuzil', name: 'Misterioso Fuzil', subtitle: 'Uma recompensa surpresa de categoria fuzil', price: null, comingSoon: true, color: '#8f36ff', image: 'images/vip-misterioso-fuzil.png', features: ['Conteúdo misterioso', 'Categoria: Fuzil', 'Mais informações em breve'], callout: 'O conteúdo deste pacote permanecerá misterioso até a divulgação oficial.', ticket: 'Preço e condições em definição.' },
+  { id: 'vip-misterioso-pistola', name: 'Misterioso Pistola', subtitle: 'Uma recompensa surpresa de categoria pistola', price: null, comingSoon: true, color: '#f044d0', image: 'images/vip-misterioso-pistola.png', features: ['Conteúdo misterioso', 'Categoria: Pistola', 'Mais informações em breve'], callout: 'O conteúdo deste pacote permanecerá misterioso até a divulgação oficial.', ticket: 'Preço e condições em definição.' },
+  { id: 'vip-kids', name: 'Kids', subtitle: 'Um pacote especial, leve e divertido', price: null, comingSoon: true, color: '#35c9ff', image: 'images/vip-kids.png', features: ['Benefícios em definição', 'Identidade visual exclusiva', 'Mais informações em breve'], callout: 'Os benefícios oficiais deste VIP serão anunciados em breve.', ticket: 'Preço e condições em definição.' },
+  { id: 'vip-faccao-gold', name: 'Facção Gold', subtitle: 'Estrutura, mobilidade e poder para sua organização', price: null, comingSoon: true, color: '#d4a64d', image: 'images/vip-faccao-gold.png', features: ['Heli Trovão Blindado + BMW X7 Blindada', 'Dinghy 3 + Nere 1200', 'Blip de Roupa e Blip de Heliponto', 'Líder: R$ 4.000.000', 'Cada membro: R$ 2.000.000', '3.000 munições', 'Baú exclusivo para a organização'], callout: 'O pacote definitivo para facções que desejam dominar a cidade com estrutura, mobilidade e poder de fogo.', ticket: 'Preço em definição. Abra um ticket na loja para mais informações.' },
+  { id: 'vip-corporacao-gold', name: 'Corporação Gold', subtitle: 'Pacote especial para corporações policiais', price: null, comingSoon: true, color: '#d7ad55', image: 'images/vip-corporacao-gold.png', features: ['Estrutura policial em definição', 'Benefícios equilibrados para operações', 'Mais informações em breve'], callout: 'Estamos preparando um pacote realista e equilibrado para corporações policiais.', ticket: 'Preço e condições em definição.' }
+];
+
 const mansionRule = 'Ao ficar mais de 30 dias sem entrar na cidade, a mansão poderá ser disponibilizada novamente para donate.';
 const mansions = [
   { id: 'mansao-cunha', type: 'Mansão', name: 'Cunhã', subtitle: 'Propriedade exclusiva até o wipe', price: 1800, color: '#8b3dff', features: ['Televisão', 'Mesas de jogos', 'Baú', 'Blip de roupas'], callout: mansionRule, ticket: 'Duração: até o wipe.' },
@@ -34,9 +45,11 @@ const cars = [
 ];
 
 plans.forEach(plan => { plan.type = 'VIP'; plan.billing = '/mês'; });
-const products = [...plans, ...mansions, ...extras, ...cars];
+vipExtras.forEach(plan => { plan.type = 'VIP'; plan.billing = plan.billing || ''; });
+let customProducts = loadData('parana-rp-custom-products', []);
+let products = [...plans, ...vipExtras, ...mansions, ...extras, ...cars, ...customProducts];
 const defaultStock = Object.fromEntries(products.map(product => [product.id,
-  product.type === 'Mansão' ? 1 : product.type === 'Carro' || product.type === 'Combo' ? 3 : 10
+  product.comingSoon ? 0 : product.type === 'Mansão' ? 1 : product.type === 'Carro' || product.type === 'Combo' ? 3 : 10
 ]));
 let stock = loadStock();
 let coupons = loadData('parana-rp-coupons', {});
@@ -82,7 +95,7 @@ function renderPromotionShowcase() {
   if (!entries.length) { showcase.classList.remove('visible'); return; }
   promotionShowcaseIndex = ((promotionShowcaseIndex % entries.length) + entries.length) % entries.length;
   const { product, promo } = entries[promotionShowcaseIndex];
-  const image = product.type === 'VIP' ? `images/vip-${product.id}.png` : product.image || '';
+  const image = product.image || (product.type === 'VIP' ? `images/vip-${product.id}.png` : '');
   showcase.classList.add('visible');
   const imageElement = document.querySelector('#promotionShowcaseImage');
   imageElement.src = image;
@@ -129,7 +142,7 @@ function renderHeroPromotion() {
   const { product, promo } = featured;
   container.classList.add('visible');
   document.querySelector('#heroPromoDiscount').textContent = `-${promo.discount}%`;
-  const image = product.type === 'VIP' ? `images/vip-${product.id}.png` : product.image || '';
+  const image = product.image || (product.type === 'VIP' ? `images/vip-${product.id}.png` : '');
   const imageElement = document.querySelector('#heroPromoImage');
   imageElement.src = image;
   imageElement.alt = `Arte de ${product.type} ${product.name}`;
@@ -142,6 +155,7 @@ function renderHeroPromotion() {
   document.querySelector('#promoPosition').textContent = `${heroPromoIndex + 1}/${activePromotions().length}`;
 }
 function priceTemplate(product) {
+  if (product.comingSoon || product.price === null) return '<strong class="coming-soon-price">Em breve</strong>';
   const promo = activePromotion(product);
   if (!promo) return `${money(product.price)}${product.billing ? `<small>${product.billing}</small>` : ''}`;
   return `<del>${money(product.price)}</del><strong>${money(productPrice(product))}</strong>${product.billing ? `<small>${product.billing}</small>` : ''}`;
@@ -153,6 +167,7 @@ function loadStock() {
 }
 function saveStock() { localStorage.setItem('parana-rp-stock', JSON.stringify(stock)); }
 function productCategory(product) {
+  if (product.category) return product.category === 'vip-extras' ? 'vips' : product.category;
   if (product.type === 'VIP') return 'vips';
   if (product.type === 'Mansão') return 'mansoes';
   if (product.type === 'Extra') return 'extras';
@@ -171,6 +186,7 @@ function couponCalculation(items, coupon) {
   return { eligibleSubtotal, discount: coupon ? eligibleSubtotal * coupon.discount / 100 : 0 };
 }
 function stockLabel(product) {
+  if (product.comingSoon) return '<span class="stock-badge coming-soon-stock">Em breve</span>';
   const quantity = stock[product.id] ?? 0;
   if (quantity <= 0) return '<span class="stock-badge sold-out">Esgotado</span>';
   if (quantity <= 3) return `<span class="stock-badge low-stock">Últimas ${quantity} unidades</span>`;
@@ -185,14 +201,15 @@ const categoryContent = {
 };
 
 function planTemplate(plan) {
-  const visual = plan.type === 'VIP'
-    ? `<div class="plan-visual vip-visual"><img src="images/vip-${plan.id}.png" alt="Arte da pulseira VIP ${plan.name}"></div>`
-    : plan.image
-      ? `<div class="plan-visual product-art"><img src="${plan.image}" alt="Arte do produto ${plan.name}"></div>`
+  const visual = plan.image
+    ? `<div class="plan-visual product-art"><img src="${plan.image}" alt="Arte do produto ${plan.name}"></div>`
+    : plan.type === 'VIP'
+      ? `<div class="plan-visual vip-visual"><img src="images/vip-${plan.id}.png" alt="Arte da pulseira VIP ${plan.name}"></div>`
       : `<div class="plan-visual"><div class="mini-card">PARANÁ<strong>${plan.type === 'Mansão' ? 'MANSÃO' : plan.name.toUpperCase()}</strong></div></div>`;
   return `
-  <article class="plan-card ${plan.featured ? 'featured' : ''} ${(stock[plan.id] ?? 0) <= 0 ? 'is-sold-out' : ''}" style="--plan-color:${plan.color}">
+  <article class="plan-card ${plan.featured ? 'featured' : ''} ${plan.launch ? 'is-launch' : ''} ${plan.comingSoon ? 'is-coming-soon' : (stock[plan.id] ?? 0) <= 0 ? 'is-sold-out' : ''}" style="--plan-color:${plan.color}">
     ${plan.featured ? '<span class="popular">MAIS ESCOLHIDO</span>' : ''}
+    ${plan.launch ? '<span class="launch-badge">LANÇAMENTO</span>' : ''}
     ${promotionLabel(plan)}
     ${visual}
     <div class="plan-body">
@@ -200,7 +217,7 @@ function planTemplate(plan) {
       <div class="plan-title"><div><h3>${plan.type} ${plan.name}</h3><small>${plan.subtitle}</small></div><div class="price">${priceTemplate(plan)}</div></div>
       <ul>${plan.features.slice(0, 3).map(item => `<li>${item}</li>`).join('')}</ul>
       <button class="details-button" data-details="${plan.id}">Ver benefícios completos</button>
-      <button class="primary-button add-plan" data-id="${plan.id}" ${(stock[plan.id] ?? 0) <= 0 ? 'disabled' : ''}>${(stock[plan.id] ?? 0) <= 0 ? 'Produto esgotado' : 'Escolher produto'} <span>→</span></button>
+      <button class="primary-button add-plan" data-id="${plan.id}" ${plan.comingSoon || (stock[plan.id] ?? 0) <= 0 ? 'disabled' : ''}>${plan.comingSoon ? 'Disponível em breve' : (stock[plan.id] ?? 0) <= 0 ? 'Produto esgotado' : 'Adicionar ao carrinho'} <span>→</span></button>
     </div>
   </article>
 `;
@@ -209,6 +226,9 @@ function planTemplate(plan) {
 function renderCatalog() {
   const search = document.querySelector('#catalogSearch').value.trim().toLocaleLowerCase('pt-BR');
   const grid = document.querySelector('#planGrid');
+  const vipExtrasSection = document.querySelector('#vipExtrasSection');
+  const vipExtrasGrid = document.querySelector('#vipExtrasGrid');
+  const vipExtrasEmpty = document.querySelector('#vipExtrasEmpty');
   const empty = document.querySelector('#categoryEmpty');
   const category = categoryContent[activeCategory];
   document.querySelector('#categoryTitle').textContent = category.title;
@@ -219,21 +239,34 @@ function renderCatalog() {
   if (!['vips', 'mansoes', 'extras', 'carros'].includes(activeCategory)) {
     grid.innerHTML = '';
     grid.style.display = 'none';
+    vipExtrasSection.style.display = 'none';
     empty.style.display = 'grid';
     document.querySelector('#emptyTitle').textContent = `${category.title} em breve`;
     document.querySelector('#resultCount').textContent = 'Categoria preparada';
     return;
   }
 
-  const source = activeCategory === 'mansoes' ? mansions : activeCategory === 'extras' ? extras : activeCategory === 'carros' ? cars : plans;
+  const customCategoryProducts = customProducts.filter(product => product.category === activeCategory);
+  const source = activeCategory === 'mansoes' ? [...mansions, ...customCategoryProducts] : activeCategory === 'extras' ? [...extras, ...customCategoryProducts] : activeCategory === 'carros' ? [...cars, ...customCategoryProducts] : [...plans, ...customCategoryProducts];
   const filtered = source.filter(plan => `${plan.type} ${plan.name}`.toLocaleLowerCase('pt-BR').includes(search));
   grid.innerHTML = filtered.map(planTemplate).join('');
+  const filteredVipExtras = activeCategory === 'vips'
+    ? [...vipExtras, ...customProducts.filter(product => product.category === 'vip-extras')].filter(plan => `${plan.type} ${plan.name}`.toLocaleLowerCase('pt-BR').includes(search))
+    : [];
+  vipExtrasSection.style.display = activeCategory === 'vips' ? 'block' : 'none';
+  vipExtrasGrid.innerHTML = filteredVipExtras.map(planTemplate).join('');
+  vipExtrasGrid.style.display = filteredVipExtras.length ? 'grid' : 'none';
+  vipExtrasEmpty.style.display = filteredVipExtras.length ? 'none' : 'flex';
+  vipExtrasEmpty.querySelector('strong').textContent = search ? 'Nenhum VIP Extra encontrado' : 'VIPs Extras em preparação';
+  vipExtrasEmpty.querySelector('p').textContent = search ? 'Tente usar outro nome na busca.' : 'Os novos pacotes especiais aparecerão aqui.';
+  document.querySelector('#vipExtrasCount').textContent = `${filteredVipExtras.length} ${filteredVipExtras.length === 1 ? 'produto' : 'produtos'}`;
+  const totalResults = filtered.length + filteredVipExtras.length;
   grid.style.display = filtered.length ? 'grid' : 'none';
-  empty.style.display = filtered.length ? 'none' : 'grid';
+  empty.style.display = totalResults ? 'none' : search ? 'grid' : 'none';
   const emptyLabel = activeCategory === 'mansoes' ? 'mansão' : activeCategory === 'extras' ? 'opção extra' : activeCategory === 'carros' ? 'veículo' : 'opção VIP';
   document.querySelector('#emptyTitle').textContent = `Nenhuma ${emptyLabel} encontrada`;
   document.querySelector('#emptyText').textContent = 'Tente usar outro nome na busca.';
-  document.querySelector('#resultCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'produto' : 'produtos'}`;
+  document.querySelector('#resultCount').textContent = `${totalResults} ${totalResults === 1 ? 'produto' : 'produtos'}`;
   updatePromotionTimers();
   renderHeroPromotion();
 }
@@ -284,7 +317,7 @@ document.addEventListener('click', event => {
   if (detailsButton) openDetails(products.find(item => item.id === detailsButton.dataset.details));
   if (addButton) {
     const plan = products.find(item => item.id === addButton.dataset.id);
-    if (!plan || (stock[plan.id] ?? 0) <= 0) return;
+    if (!plan || plan.comingSoon || (stock[plan.id] ?? 0) <= 0) return;
     cart = [plan];
     renderCart();
     const toast = document.querySelector('#toast');
@@ -401,6 +434,56 @@ document.querySelector('#easyStockForm').addEventListener('submit', event => {
   }
   runCommand(action === 'esgotar' ? `/estoque esgotar "${product.type} ${product.name}"` : `/estoque ${action} "${product.type} ${product.name}" ${quantity}`);
 });
+document.querySelector('#easyProductForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = document.querySelector('#newProductName').value.trim();
+  const category = document.querySelector('#newProductCategory').value;
+  const price = Number(document.querySelector('#newProductPrice').value);
+  const initialStock = Number(document.querySelector('#newProductStock').value);
+  const subtitle = document.querySelector('#newProductSubtitle').value.trim();
+  const features = document.querySelector('#newProductFeatures').value.split('\n').map(item => item.trim()).filter(Boolean);
+  const imageFile = document.querySelector('#newProductImage').files[0];
+  const message = document.querySelector('#newProductMessage');
+  if (!name || !Number.isFinite(price) || price < 0 || !features.length) {
+    message.textContent = 'Preencha nome, preço e pelo menos um benefício.';
+    message.className = 'product-form-message error';
+    return;
+  }
+  let image = '';
+  try { image = imageFile ? await fileToDataUrl(imageFile) : ''; }
+  catch { message.textContent = 'Não foi possível carregar a arte escolhida.'; message.className = 'product-form-message error'; return; }
+  const typeByCategory = { vips: 'VIP', 'vip-extras': 'VIP', mansoes: 'Mansão', extras: 'Extra', carros: 'Carro' };
+  const idBase = normalize(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'produto';
+  let id = `custom-${idBase}`;
+  let suffix = 2;
+  while (products.some(product => product.id === id)) id = `custom-${idBase}-${suffix++}`;
+  const cleanName = category.startsWith('vip') ? name.replace(/^vip\s+/i, '') : name;
+  const product = { id, name: cleanName, type: typeByCategory[category], category, subtitle, price, color: '#9b48ff', image, features, callout: subtitle, ticket: 'Abra um ticket na loja após a compra para receber o produto.', launch: true, custom: true };
+  customProducts.unshift(product);
+  products = [...plans, ...vipExtras, ...mansions, ...extras, ...cars, ...customProducts];
+  stock[id] = Math.max(0, initialStock || 0);
+  try {
+    saveData('parana-rp-custom-products', customProducts);
+    saveStock();
+  } catch {
+    customProducts = customProducts.filter(item => item.id !== id);
+    products = [...plans, ...vipExtras, ...mansions, ...extras, ...cars, ...customProducts];
+    delete stock[id];
+    message.textContent = 'A arte é muito pesada para o navegador. Escolha uma imagem menor.';
+    message.className = 'product-form-message error';
+    return;
+  }
+  activeCategory = category === 'vip-extras' ? 'vips' : category;
+  document.querySelector('#catalogSearch').value = '';
+  event.currentTarget.reset();
+  document.querySelector('#newProductStock').value = '1';
+  message.textContent = `${product.type} ${product.name} adicionado como lançamento.`;
+  message.className = 'product-form-message success';
+  populateEasyAdmin();
+  renderCatalog();
+  renderCart();
+  updateAdminSummary();
+});
 document.querySelector('#easyCouponForm').addEventListener('submit', event => {
   event.preventDefault();
   const code = document.querySelector('#easyCouponCode').value.trim().toUpperCase();
@@ -442,14 +525,14 @@ renderPromotionShowcase();
 function openDetails(plan) {
   document.querySelector('#detailsAccent').style.background = plan.color;
   document.querySelector('#detailsName').textContent = `${plan.type} ${plan.name}`;
-  document.querySelector('#detailsPrice').innerHTML = activePromotion(plan) ? `<del>${money(plan.price)}</del> ${money(productPrice(plan))}` : money(plan.price);
+  document.querySelector('#detailsPrice').innerHTML = plan.comingSoon || plan.price === null ? 'Em breve' : activePromotion(plan) ? `<del>${money(plan.price)}</del> ${money(productPrice(plan))}` : money(plan.price);
   document.querySelector('#detailsFeatures').innerHTML = plan.features.map(item => `<li>${item}</li>`).join('');
   document.querySelector('#detailsCallout').textContent = plan.callout;
   document.querySelector('#detailsTicket').textContent = plan.ticket;
   document.querySelector('#detailsAdd').dataset.id = plan.id;
-  const available = (stock[plan.id] ?? 0) > 0;
+  const available = !plan.comingSoon && (stock[plan.id] ?? 0) > 0;
   document.querySelector('#detailsAdd').disabled = !available;
-  document.querySelector('#detailsAdd').childNodes[0].textContent = available ? 'Escolher este produto ' : 'Produto esgotado ';
+  document.querySelector('#detailsAdd').childNodes[0].textContent = available ? 'Adicionar ao carrinho ' : plan.comingSoon ? 'Disponível em breve ' : 'Produto esgotado ';
   body.classList.add('details-open');
 }
 
@@ -463,6 +546,27 @@ function openAdmin() {
   updateAdminSummary();
   renderSales();
   setTimeout(() => (sessionStorage.getItem('parana-rp-admin') === 'true' ? document.querySelector('#commandInput') : document.querySelector('#adminPassword')).focus(), 100);
+}
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const image = new Image();
+      image.onload = () => {
+        const maxSize = 900;
+        const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(image.width * scale);
+        canvas.height = Math.round(image.height * scale);
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', .84));
+      };
+      image.onerror = reject;
+      image.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
 }
 function populateEasyAdmin() {
   const options = products.map(product => `<option value="${product.id}">${product.type} ${product.name}</option>`).join('');
