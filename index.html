@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loja oficial Paraná Roleplay">
+  <title>Paraná Roleplay | Loja Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oxanium:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="Paraná Roleplay - Início">
+      <span class="brand-mark">PR</span>
+      <span><strong>PARANÁ</strong><small>ROLEPLAY</small></span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <button class="cart-button" id="cartButton" aria-label="Abrir carrinho">
+      <span class="cart-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img">
+          <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6.2M9.5 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
+        </svg>
+      </span>
+      <span>Carrinho</span>
+      <b id="cartCount">0</b>
+    </button>
+    <button class="admin-button" id="adminButton" aria-label="Abrir painel de estoque">⌘ <span>Admin</span></button>
+    <button class="menu-button" id="menuButton" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-glow"></div>
+      <aside class="hero-promo" id="heroPromo" aria-live="polite" hidden>
+        <span class="hero-promo-kicker">OFERTA POR TEMPO LIMITADO</span>
+        <div class="hero-promo-art">
+          <img id="heroPromoImage" src="" alt="Produto em promoção">
+          <div class="hero-promo-discount"><strong id="heroPromoDiscount">-20%</strong><span>OFF</span></div>
+        </div>
+        <p id="heroPromoType">VIP EM PROMOÇÃO</p>
+        <h2 id="heroPromoName">VIP Platina</h2>
+        <div class="hero-promo-prices"><del id="heroPromoOldPrice">R$ 69,99</del><strong id="heroPromoPrice">R$ 55,99</strong></div>
+        <div class="hero-promo-timer"><span>TERMINA EM</span><b id="heroPromoTimer">00:00:00</b></div>
+        <div class="hero-promo-footer">
+          <a href="#catalogo" class="hero-promo-link" id="heroPromoLink">Ver oferta <span>→</span></a>
+          <div class="hero-promo-nav">
+            <button id="promoPrev" type="button" aria-label="Promoção anterior">‹</button>
+            <span id="promoPosition">1/1</span>
+            <button id="promoNext" type="button" aria-label="Próxima promoção">›</button>
+          </div>
+        </div>
+        <div class="hero-coupon" id="heroCoupon">
+          <div class="hero-coupon-head"><span>CUPOM DISPONÍVEL</span><b id="heroCouponPosition">1/1</b></div>
+          <div class="hero-coupon-body">
+            <div><strong id="heroCouponDiscount">10%</strong><span>OFF</span></div>
+            <div><small id="heroCouponScope">EM TODA A LOJA</small><code id="heroCouponCode">PARANA10</code><p id="heroCouponUses">Sem limite</p></div>
+          </div>
+          <button id="heroCopyCoupon" type="button">Copiar cupom</button>
+        </div>
+      </aside>
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> LOJA OFICIAL PARANÁ RP</div>
+        <h1>VIVA MAIS.<br><em>DOMINE A CIDADE.</em></h1>
+        <p>Benefícios exclusivos, prioridade na fila e vantagens que transformam sua experiência dentro do servidor.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#catalogo">Ver catálogo <span>→</span></a>
+          <a class="text-button" href="#beneficios">Conhecer benefícios</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4.8</strong><span>avaliação da comunidade</span></div>
+          <div><strong>24h</strong><span>entrega automática</span></div>
+          <div><strong>100%</strong><span>pagamento seguro</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="city city-back"></div>
+        <div class="city city-front"></div>
+        <div class="sun"></div>
+        <div class="vip-card-art">
+          <span>PARANÁ</span>
+          <strong>VIP</strong>
+          <small>CIDADÃO PREMIUM</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <span>✦ ATIVAÇÃO AUTOMÁTICA</span>
+      <span>✦ SUPORTE ESPECIALIZADO</span>
+      <span>✦ PAGAMENTO SEGURO</span>
+      <span>✦ BENEFÍCIOS IMEDIATOS</span>
+    </section>
+
+    <section class="coupon-showcase" id="couponShowcase" aria-label="Cupons disponíveis">
+      <div class="coupon-showcase-head"><span class="kicker">CUPONS ATIVOS</span><span id="couponShowcasePosition">1/1</span></div>
+      <div class="coupon-ticket">
+        <div class="coupon-ticket-value"><strong id="couponShowcaseDiscount">10%</strong><span>OFF</span></div>
+        <div class="coupon-ticket-info"><small id="couponShowcaseScope">EM TODA A LOJA</small><code id="couponShowcaseCode">PARANA10</code><p id="couponShowcaseUses">Sem limite de usos</p></div>
+        <button id="copyCoupon" type="button">Copiar cupom</button>
+      </div>
+      <div class="coupon-showcase-nav"><button id="couponPrev" type="button" aria-label="Cupom anterior">‹</button><button id="couponNext" type="button" aria-label="Próximo cupom">›</button></div>
+    </section>
+
+    <section class="promotion-showcase" id="promotionShowcase" aria-label="Promoções disponíveis">
+      <div class="coupon-showcase-head"><span class="kicker">PROMOÇÕES ATIVAS</span><span id="promotionShowcasePosition">1/1</span></div>
+      <div class="promotion-ticket">
+        <div class="promotion-ticket-art"><img id="promotionShowcaseImage" src="" alt="Produto em promoção"><strong id="promotionShowcaseDiscount">-20%</strong></div>
+        <div class="coupon-ticket-info"><small id="promotionShowcaseType">VIP EM PROMOÇÃO</small><code id="promotionShowcaseName">VIP Platina</code><p><del id="promotionShowcaseOldPrice">R$ 69,99</del> <strong id="promotionShowcasePrice">R$ 55,99</strong> · termina em <b id="promotionShowcaseTimer">00:00:00</b></p></div>
+        <a href="#catalogo" id="promotionShowcaseLink">Ver promoção</a>
+      </div>
+      <div class="coupon-showcase-nav"><button id="promotionPrev" type="button" aria-label="Promoção anterior">‹</button><button id="promotionNext" type="button" aria-label="Próxima promoção">›</button></div>
+    </section>
+
+    <section class="plans section" id="catalogo">
+      <div class="section-heading">
+        <div><span class="kicker">LOJA PARANÁ ROLEPLAY</span><h2>Encontre tudo para<br><em>sua vida na cidade.</em></h2></div>
+        <p>Explore VIPs, mansões, lançamentos, extras e veículos exclusivos em um só lugar.</p>
+      </div>
+      <div class="catalog-tools">
+        <div class="category-tabs" role="tablist" aria-label="Categorias da loja">
+          <button class="category-tab" data-category="mansoes">▣ Mansões</button>
+          <button class="category-tab active" data-category="vips">♛ VIPs</button>
+          <button class="category-tab" data-category="extras">▰ Extras</button>
+          <button class="category-tab" data-category="carros">▱ Carros</button>
+        </div>
+        <label class="catalog-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Buscar no catálogo" aria-label="Buscar no catálogo"></label>
+      </div>
+      <div class="catalog-status"><div><span class="kicker" id="categoryKicker">CATEGORIA</span><h3 id="categoryTitle">VIPs</h3></div><span id="resultCount"></span></div>
+      <div class="plan-grid" id="planGrid"></div>
+      <div class="category-empty" id="categoryEmpty">
+        <span id="emptyIcon">◇</span>
+        <h3 id="emptyTitle">Novidades em breve</h3>
+        <p id="emptyText">Esta categoria está pronta para receber os produtos oficiais.</p>
+        <a href="#duvidas" class="text-button">Falar com o suporte</a>
+      </div>
+    </section>
+
+    <section class="benefits section" id="beneficios">
+      <div class="benefit-intro">
+        <span class="kicker">MAIS QUE UM VIP</span>
+        <h2>Sua história.<br><em>Sem limites.</em></h2>
+        <p>Cada benefício foi pensado para enriquecer seu roleplay sem quebrar a economia ou a experiência da comunidade.</p>
+        <a href="#catalogo" class="primary-button">Quero ser VIP <span>→</span></a>
+      </div>
+      <div class="benefit-grid">
+        <article><span>01</span><div class="benefit-icon">⚡</div><h3>Prioridade na fila</h3><p>Entre mais rápido mesmo nos horários de pico.</p></article>
+        <article><span>02</span><div class="benefit-icon">◆</div><h3>Itens exclusivos</h3><p>Acesse roupas, veículos e espaços especiais.</p></article>
+        <article><span>03</span><div class="benefit-icon">↗</div><h3>Bônus mensais</h3><p>Receba vantagens renovadas a cada ciclo.</p></article>
+        <article><span>04</span><div class="benefit-icon">◎</div><h3>Suporte prioritário</h3><p>Atendimento rápido quando você precisar.</p></article>
+      </div>
+    </section>
+
+    <section class="faq section" id="duvidas">
+      <div class="section-heading compact"><div><span class="kicker">SEM COMPLICAÇÃO</span><h2>Dúvidas <em>frequentes.</em></h2></div></div>
+      <div class="faq-list">
+        <details><summary>Como recebo meu VIP após a compra?<span>+</span></summary><p>A ativação é automática após a confirmação do pagamento. Basta usar a mesma conta vinculada ao servidor.</p></details>
+        <details><summary>Quais formas de pagamento são aceitas?<span>+</span></summary><p>Pix, cartão de crédito e boleto. A disponibilidade pode variar conforme o provedor de pagamentos.</p></details>
+        <details><summary>Os benefícios acumulam entre planos?<span>+</span></summary><p>Ao fazer upgrade, seu plano atual é substituído pelo novo e você passa a receber os benefícios da nova categoria.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#inicio"><span class="brand-mark">PR</span><span><strong>PARANÁ</strong><small>ROLEPLAY</small></span></a>
+    <p>© 2026 Paraná Roleplay. Todos os direitos reservados.</p>
+    <div><a href="#">Termos</a><a href="#">Suporte</a></div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="cart-header"><div><span class="kicker">SEU PEDIDO</span><h2>Carrinho</h2></div><button id="closeCart" aria-label="Fechar carrinho">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><span>◇</span><h3>Seu carrinho está vazio</h3><p>Escolha um plano para começar.</p></div>
+    <div class="cart-footer" id="cartFooter">
+      <form class="coupon-form" id="couponForm"><input id="couponInput" placeholder="Código do cupom"><button>Aplicar</button></form>
+      <p class="coupon-message" id="couponMessage"></p>
+      <div class="cart-subtotal" id="cartSubtotalRow"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+      <div class="cart-discount" id="cartDiscountRow"><span>Desconto</span><span id="cartDiscount">- R$ 0,00</span></div>
+      <div><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+      <button class="primary-button checkout">Finalizar compra <span>→</span></button>
+      <small>Ambiente seguro e dados protegidos</small>
+    </div>
+  </aside>
+
+  <div class="details-overlay" id="detailsOverlay"></div>
+  <section class="details-modal" id="detailsModal" aria-modal="true" role="dialog" aria-labelledby="detailsName">
+    <div class="details-accent" id="detailsAccent"></div>
+    <button class="details-close" id="closeDetails" aria-label="Fechar detalhes">×</button>
+    <span class="kicker">BENEFÍCIOS COMPLETOS</span>
+    <div class="details-title"><h2 id="detailsName"></h2><strong id="detailsPrice"></strong></div>
+    <ul id="detailsFeatures"></ul>
+    <p class="details-callout" id="detailsCallout"></p>
+    <p class="details-ticket" id="detailsTicket"></p>
+    <button class="primary-button add-plan" id="detailsAdd">Escolher este VIP <span>→</span></button>
+  </section>
+
+  <div class="admin-overlay" id="adminOverlay"></div>
+  <section class="admin-panel" id="adminPanel" aria-modal="true" role="dialog" aria-labelledby="adminTitle">
+    <div class="admin-head">
+      <div><span class="kicker">DEMONSTRAÇÃO LOCAL</span><h2 id="adminTitle">Controle de estoque</h2></div>
+      <button id="closeAdmin" aria-label="Fechar painel">×</button>
+    </div>
+    <form class="admin-login" id="adminLoginForm">
+      <div class="login-lock">⌾</div>
+      <h3>Acesso administrativo</h3>
+      <p>Entre para gerenciar estoque, cupons, promoções e vendas.</p>
+      <input id="adminPassword" type="password" placeholder="Senha administrativa" autocomplete="current-password">
+      <button class="primary-button" type="submit">Entrar no painel</button>
+      <small>Senha da demonstração: <code>parana123</code></small>
+      <p class="login-error" id="loginError"></p>
+    </form>
+    <div class="admin-content" id="adminContent">
+    <div class="admin-summary">
+      <div><strong id="adminProductCount">0</strong><span>produtos</span></div>
+      <div><strong id="adminStockCount">0</strong><span>unidades</span></div>
+      <div><strong id="adminSoldOutCount">0</strong><span>esgotados</span></div>
+      <div><strong id="adminSalesCount">0</strong><span>vendas</span></div>
+    </div>
+    <div class="easy-admin">
+      <div class="easy-tabs">
+        <button class="easy-tab active" data-easy-tab="stock">Estoque</button>
+        <button class="easy-tab" data-easy-tab="coupon">Cupons</button>
+        <button class="easy-tab" data-easy-tab="promo">Promoções</button>
+      </div>
+      <form class="easy-form active" id="easyStockForm" data-easy-panel="stock">
+        <label><span>Aplicar em</span><select id="easyStockProduct"></select></label>
+        <label><span>Ação</span><select id="easyStockAction"><option value="definir">Definir estoque</option><option value="adicionar">Adicionar unidades</option><option value="remover">Remover unidades</option><option value="esgotar">Marcar como esgotado</option></select></label>
+        <label id="easyStockQuantityLabel"><span>Quantidade</span><input id="easyStockQuantity" type="number" min="0" value="5"></label>
+        <button class="primary-button" type="submit">Atualizar estoque</button>
+        <button class="danger-button" id="removeAllStock" type="button">Remover todo o estoque</button>
+      </form>
+      <form class="easy-form" id="easyCouponForm" data-easy-panel="coupon">
+        <label><span>Código</span><input id="easyCouponCode" placeholder="PARANA10" required></label>
+        <label><span>Desconto (%)</span><input id="easyCouponDiscount" type="number" min="1" max="100" value="10"></label>
+        <label><span>Aplicar em</span><select id="easyCouponScope"><option value="global">Todos os produtos</option><option value="product">Um produto</option><option value="category">Uma categoria</option></select></label>
+        <label id="easyCouponTargetLabel" class="hidden"><span id="easyCouponTargetTitle">Produto</span><select id="easyCouponTarget"></select></label>
+        <label><span>Limite de usos (opcional)</span><input id="easyCouponUses" type="number" min="1" placeholder="Sem limite"></label>
+        <button class="primary-button" type="submit">Criar cupom</button>
+        <button class="danger-button" id="removeAllCoupons" type="button">Remover todos os cupons</button>
+      </form>
+      <form class="easy-form" id="easyPromoForm" data-easy-panel="promo">
+        <label><span>Produto</span><select id="easyPromoProduct"></select></label>
+        <label><span>Desconto (%)</span><input id="easyPromoDiscount" type="number" min="1" max="100" value="20"></label>
+        <label><span>Duração (minutos)</span><input id="easyPromoDuration" type="number" min="1" value="60"></label>
+        <button class="primary-button" type="submit">Criar promoção</button>
+        <button class="danger-button" id="removeAllPromos" type="button">Remover todas as promoções</button>
+      </form>
+    </div>
+    <details class="advanced-commands">
+      <summary>Modo avançado: comandos</summary>
+    <div class="terminal-output" id="terminalOutput" aria-live="polite">
+      <p class="terminal-welcome">Painel pronto. Digite <code>/ajuda</code> para ver os comandos.</p>
+    </div>
+    <form class="terminal-form" id="terminalForm">
+      <span>›</span>
+      <input id="commandInput" autocomplete="off" placeholder='/estoque definir "BMW Neon" 5' aria-label="Comando administrativo">
+      <button type="submit">Executar</button>
+    </form>
+    <div class="command-chips">
+      <button data-command="/estoque listar">Estoque</button>
+      <button data-command="/cupom listar">Cupons</button>
+      <button data-command="/promocao listar">Promoções</button>
+      <button data-command="/vendas listar">Vendas</button>
+      <button data-command="/ajuda">/ajuda</button>
+      <button data-command="/sistema resetar">Resetar</button>
+    </div>
+    </details>
+    <div class="sales-history">
+      <div class="sales-heading"><h3>Últimas vendas</h3><button id="clearSales" type="button">Limpar histórico</button></div>
+      <div id="salesList"></div>
+    </div>
+    <p class="admin-note">Demonstração: os dados ficam salvos somente neste navegador.</p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">Plano adicionado ao carrinho</div>
+  <script src="script.js"></script>
+</body>
+</html>
